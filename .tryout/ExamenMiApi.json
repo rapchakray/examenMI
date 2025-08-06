@@ -1,0 +1,20 @@
+{
+  "type": "API",
+  "/": {
+    "requests": [
+      {
+        "name": "examle",
+        "contentType": "application/json",
+        "content": {
+          "nombre": "qwerty",
+          "anio_nacimiento": 2000,
+          "carrera": "ingenieria",
+          "entidad_federativa": "qwerty"
+        },
+        "queryParams": {},
+        "pathParams": {}
+      }
+    ],
+    "defaultRequest": "examle"
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="sq_age" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <script language="js"><![CDATA[const currentYear = new Date().getFullYear();
+const birthYear = mc.getProperty("birthYear");
+const age = currentYear - birthYear;
+
+var payload = mc.getProperty("requestPayload");
+
+if (age < 0) {
+        console.log("El año ingresado es en el futuro");
+}
+console.log(`Tienes ${age} años.`);
+
+var obj = JSON.parse(payload);
+obj.edad = age;
+
+//payload = JSON.stringify(obj);
+mc.setPayloadJSON(obj)
+]]></script>
+    <log category="INFO" logMessageID="false" logFullPayload="true">
+        <message>Respuesta script: ${payload}</message>
+    </log>
+    <respond/>
+</sequence>

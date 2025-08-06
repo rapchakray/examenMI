@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="sq_call_api" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <http.get configKey="ApiYear">
+        <relativePath>/api/v1/year?year=${payload.anio_nacimiento}</relativePath>
+        <headers>[]</headers>
+        <forceScAccepted>false</forceScAccepted>
+        <disableChunking>false</disableChunking>
+        <forceHttp10>false</forceHttp10>
+        <noKeepAlive>false</noKeepAlive>
+        <responseVariable>http_get_1</responseVariable>
+        <overwriteBody>true</overwriteBody>
+    </http.get>
+
+
+
+    <property name="birthYear" scope="default" type="INTEGER" expression="${payload.year}"/>
+    <log category="INFO" logMessageID="false" logFullPayload="true">
+        <message>Response api: ${payload}</message>
+    </log>
+    <switch source="${vars.http_get_1.attributes.statusCode}">
+        <case regex="200">
+            <log category="INFO" logMessageID="false" logFullPayload="false">
+                <message>Log case 200</message>
+            </log>
+            <sequence key="sq_age"/>
+        </case>
+        <case regex="400">
+            <log category="INFO" logMessageID="false" logFullPayload="false">
+                <message>Log case 400</message>
+            </log>
+        </case>
+        <case regex="500"></case>
+        <default></default>
+    </switch>
+    <respond/>
+</sequence>

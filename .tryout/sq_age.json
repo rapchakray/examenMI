@@ -1,0 +1,16 @@
+{
+  "type": "SEQUENCE",
+  "requests": [
+    {
+      "name": "example",
+      "contentType": "application/json",
+      "content": {
+        "nombre": "qwerty",
+        "anio_nacimiento": 2000,
+        "carrera": "ingenieria",
+        "entidad_federativa": "qwerty"
+      }
+    }
+  ],
+  "defaultRequest": "example"
+}
