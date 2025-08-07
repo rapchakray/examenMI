@@ -11,14 +11,12 @@
         <overwriteBody>true</overwriteBody>
     </http.get>
 
-
-
-    <property name="birthYear" scope="default" type="INTEGER" expression="${payload.year}"/>
     <log category="INFO" logMessageID="false" logFullPayload="true">
         <message>Response api: ${payload}</message>
     </log>
     <switch source="${vars.http_get_1.attributes.statusCode}">
         <case regex="200">
+            <property name="birthYear" scope="default" type="INTEGER" expression="${payload.year}"/>
             <log category="INFO" logMessageID="false" logFullPayload="false">
                 <message>Log case 200</message>
             </log>
@@ -29,7 +27,11 @@
                 <message>Log case 400</message>
             </log>
         </case>
-        <case regex="500"></case>
+        <case regex="500">
+            <log category="INFO" logMessageID="false" logFullPayload="false">
+                <message>Log case 500</message>
+            </log>
+        </case>
         <default></default>
     </switch>
     <respond/>
